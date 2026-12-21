@@ -2,8 +2,7 @@
 
 A six-channel servo-controlled walking robot built around an ESP32-WROOM board and a PCA9685 PWM servo driver. The robot uses a browser-based control page hosted by the ESP32 access point. Keyboard input (`W`, `A`, `S`, `D`) requests forward, left, backward, and right movement sequences.
 
-The repository contains two Arduino sketches, seven 3D-printable STL exports, and two demonstration videos. The STL exports and demonstration videos are preserved from the supplied project. The firmware has received limited cleanup for repository publication; the documentation describes only behavior supported by the code and included media.
-
+The repository contains two Arduino sketches, seven 3D-printable STL exports, and two demonstration videos. 
 ## Demonstration
 
 ![Assembled walker robot](media/walker-overview.jpg)
