@@ -1,14 +1,8 @@
 /*
-  WiFiAccessPoint.ino creates a WiFi access point and provides a web server on it.
-
-  Steps:
-  1. Connect to the access point "yourAp"
-  2. Point your web browser to http://192.168.4.1/H to turn the LED on or http://192.168.4.1/L to turn it off
-     OR
-     Run raw TCP "GET /H" and "GET /L" on PuTTY terminal with 192.168.4.1 as IP address and 80 as port
-
-  Created for arduino-esp32 on 04 July, 2018
-  by Elochukwu Ifediora (fedy0)
+  Wi-Fi controller for the ESP32 walker robot.
+  The ESP32 hosts an access point and an HTTP page that maps W/A/S/D
+  keyboard input to movement sequences. The page also controls the
+  ESP32 built-in LED.
 */
 
 #include <WiFi.h>
@@ -16,7 +10,6 @@
 #include <WiFiAP.h>
 #include <Wire.h>
 #include <Adafruit_PWMServoDriver.h>
-#include <cmath>
 
 
 #define SERVOMIN  100  // pulse for 0°
@@ -35,13 +28,11 @@ Adafruit_PWMServoDriver pca = Adafruit_PWMServoDriver();
 #endif
 
 // Set these to your desired credentials.
-const char *ssid = "Tomorrow";
-const char *password = "123456789";
+const char *ssid = "Walker-Robot";
+const char *password = "CHANGE_THIS_PASSWORD";  // Replace with your own WPA2 password (8+ characters).
 
 NetworkServer server(80);
 
-int myValue = 0; //Pulse to angle ratio is 3:1
-int pulseAngleRatio = 3;
 bool pcaConnected = false;
 int center = 90;
 int movement = 20;

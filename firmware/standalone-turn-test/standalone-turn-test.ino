@@ -1,22 +1,11 @@
 /*
-  WiFiAccessPoint.ino creates a WiFi access point and provides a web server on it.
-
-  Steps:
-  1. Connect to the access point "yourAp"
-  2. Point your web browser to http://192.168.4.1/H to turn the LED on or http://192.168.4.1/L to turn it off
-     OR
-     Run raw TCP "GET /H" and "GET /L" on PuTTY terminal with 192.168.4.1 as IP address and 80 as port
-
-  Created for arduino-esp32 on 04 July, 2018
-  by Elochukwu Ifediora (fedy0)
+  Standalone actuator test for the six-channel walker.
+  Initializes the PCA9685 at I2C address 0x40 and repeatedly runs
+  the turnRight() servo sequence when the driver is detected.
 */
 
-#include <WiFi.h>
-#include <NetworkClient.h>
-#include <WiFiAP.h>
 #include <Wire.h>
 #include <Adafruit_PWMServoDriver.h>
-#include <cmath>
 
 
 #define SERVOMIN  100  // pulse for 0°
@@ -30,18 +19,6 @@
 
 Adafruit_PWMServoDriver pca = Adafruit_PWMServoDriver();
 
-#ifndef LED_BUILTIN
-#define LED_BUILTIN 2  // Set the GPIO pin where you connected your test LED or comment this line out if your dev board has a built-in LED
-#endif
-
-// Set these to your desired credentials.
-const char *ssid = "Tomorrow";
-const char *password = "123456789";
-
-NetworkServer server(80);
-
-int myValue = 0; //Pulse to angle ratio is 3:1
-int pulseAngleRatio = 3;
 bool pcaConnected = false;
 int center = 90;
 int movement = 20;
@@ -69,7 +46,11 @@ void setup() {
 }
 
 void loop() {
-  turnRight();
+  if (pcaConnected) {
+    turnRight();
+  } else {
+    delay(1000);
+  }
 }
 
 void updateServo(int channel, int angle) {
